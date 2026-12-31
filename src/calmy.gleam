@@ -25,7 +25,9 @@ fn run(custom_quote: Option(String)) {
   exit_on_key(ansi.show_cursor)
 
   let quote =
-    option.lazy_unwrap(custom_quote, fn() { sysinfo.motd(config.quotes) })
+    option.lazy_unwrap(custom_quote, fn() {
+      sysinfo.motd(config.quotes_for_today())
+    })
   let height = config.entries(quote) |> list.length()
 
   animate(mug.new_steam_row(), mug.new_steam_row(), quote, height)

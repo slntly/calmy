@@ -22,6 +22,34 @@ pub const quotes = [
   "breathe in, breathe out",
 ]
 
+/// Quotes displayed on January 1-2 instead of the regular ones
+pub const new_year_quotes = [
+  "happy new year! may it be warm and calm",
+  "a fresh year, a warm cup",
+  "new year, same cozy moments",
+  "may every day of the year feel this calm",
+  "cheers to a peaceful new year",
+  "let the new year begin slowly",
+]
+
+pub fn quotes_for_today() -> List(String) {
+  case local_date() {
+    [_, month, day] -> quotes_for(month, day)
+    _ -> quotes
+  }
+}
+
+pub fn quotes_for(month: Int, day: Int) -> List(String) {
+  case month == 1 && day >= 1 && day < 3 {
+    True -> new_year_quotes
+    False -> quotes
+  }
+}
+
+@external(erlang, "ffi", "local_date")
+@external(javascript, "./ffi.mjs", "local_date")
+fn local_date() -> List(Int)
+
 /// How wide the entry label will be, taking into account the
 /// addition of spaces at the end. I recommend calculating it
 /// as follows: the longest entry label + two spaces

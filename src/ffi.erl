@@ -1,5 +1,5 @@
 -module(ffi).
--export([exit_on_key/1, 'after'/2, argv/0]).
+-export([exit_on_key/1, 'after'/2, argv/0, local_date/0]).
 
 argv() ->
     Args =
@@ -29,3 +29,7 @@ exit_on_key(ShowCursorSeq) ->
         Callback()
     end,
     nil.
+
+local_date() ->
+    {{Year, Month, Day}, _} = calendar:local_time(),
+    [Year, Month, Day].

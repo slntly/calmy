@@ -21,3 +21,11 @@ pub fn steam_row_length_test() {
   let row = mug.new_steam_row()
   assert string.length(row) == 9
 }
+
+pub fn new_year_dates_test() {
+  assert config.quotes_for(1, 1) == config.new_year_quotes
+  assert config.quotes_for(1, 2) == config.new_year_quotes
+  assert config.quotes_for(1, 3) == config.quotes
+  assert config.quotes_for(12, 31) == config.quotes
+  assert config.quotes_for(2, 1) == config.quotes
+}

@@ -20,3 +20,8 @@ export function exit_on_key(showCursorSeq) {
 export function after(ms, callback) {
   setTimeout(callback, ms);
 }
+
+export function local_date() {
+  const now = new Date();
+  return toList([now.getFullYear(), now.getMonth() + 1, now.getDate()]);
+}
